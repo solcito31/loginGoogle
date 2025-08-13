@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuario Logueado</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg,#2196f3 0%,#e91e63 100%);
+      color: #fff;
+      padding: 40px;
+    }
+    img {
+      border-radius: 50%;
+      margin-top: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      background: #ff5252;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e04848;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hola, tu usuario es:</h1>
+  <h2 id="username"></h2>
+  <h3 id="userEmail"></h3>
+  <img id="userProfilePicture" width="120" height="120" alt="Foto de perfil">
+  
+  <br>
+  <button id="logout-btn">Cerrar sesión</button>
+
+  
+<script type="module">
+  import { auth, signOut } from "./firebase.js";
+
+  // Carga datos guardados
+  const name = localStorage.getItem("userName");
+  const email = localStorage.getItem("userEmail");
+  const photo = localStorage.getItem("userPhoto");
+
+  if (!name || !email) {
+    goHome();
+  } else {
+    document.getElementById("username").textContent = name;
+    document.getElementById("userEmail").textContent = email;
+    document.getElementById("userProfilePicture").src = photo || "https://via.placeholder.com/120";
+  }
+
+  // Cerrar sesión
+  document.getElementById("logout-btn").addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+    } catch (e) {
+      // limpiamos si falla 
+      console.warn("signOut falló, limpiando localStorage igual:", e);
+    }
+    localStorage.clear();
+    goHome();
+  });
+
+  function goHome() {
+    if (location.hostname === "localhost") {
+      window.location.href = "./index.html";
+    } else {
+      window.location.href = "/";
+    }
+  }
+</script>
+
+</body>
+</html>

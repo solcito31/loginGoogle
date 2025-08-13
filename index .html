@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <script src="main.js" defer type="module"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — 4 tarjetas (Sign In / Sign Up / Recover / Change Pass)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+    body{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#2196f3 0%,#e91e63 100%);
+      padding:20px;
+    }
+
+    .wrapper{
+      width:400px;height:500px;position:relative;
+      perspective:1200px; /* para sensación 3D */
+    }
+
+    /* TARJETAS  */
+    .form-wrapper{
+      position:absolute; inset:0;
+      background:#fff; border-radius:12px;
+      box-shadow:0 10px 30px rgba(0,0,0,.18);
+      padding:36px 28px; display:flex;flex-direction:column;align-items:center;justify-content:center;
+      transition: transform 600ms cubic-bezier(.22,.9,.35,1), opacity 300ms ease;
+      transform: translateX(600px) rotate(7deg) scale(.98);
+      opacity:0; pointer-events:none; z-index:1;
+    }
+
+    /* tarjeta que se vea */
+    .form-wrapper.active{
+      transform: translateX(0) rotate(0deg) scale(1);
+      opacity:1; pointer-events:auto; z-index:3;
+    }
+
+    h2{ font-size:26px; color:#444; margin-bottom:8px; }
+    .input-group{ position:relative; width:320px; margin:18px 0; }
+    .input-group input{
+      width:100%; height:44px; padding:0 12px; border-radius:8px; border:1px solid #ccc;
+      outline:none; font-size:15px;
+      background:transparent;
+    }
+    .input-group label{
+      position:absolute; left:10px; top:50%; transform:translateY(-50%); color:#666;
+      background:#fff; padding:0 6px; font-size:14px; pointer-events:none;
+      transition: all .18s ease;
+    }
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label{
+      top:-10px; font-size:12px; color:#333;
+    }
+
+    .forgot-pass{ width:320px; text-align:right; margin-top:-6px; }
+    .forgot-pass a{ font-size:13px; color:#e91e63; text-decoration:none; }
+    .forgot-pass a:hover{text-decoration:underline}
+
+    .btn{
+      width:320px; height:44px; border:none; border-radius:8px; cursor:pointer;
+      font-size:15px; font-weight:600; margin-top:14px;
+      background:linear-gradient(90deg,#2196f3,#e91e63); color:#fff;
+      box-shadow:0 6px 18px rgba(0,0,0,.15);
+    }
+
+    .google-button{
+       width:320px; height:44px; border:none; border-radius:8px; cursor:pointer;
+      font-size:15px; font-weight:600; margin-top:14px;
+      background:linear-gradient(90deg,#2196f3,#e91e63); color:#fff;
+      box-shadow:0 6px 18px rgba(0,0,0,.15);  
+    }
+
+    .sign-link{ margin-top:18px; font-size:14px; color:#333; }
+    .sign-link a{ color:#e91e63; text-decoration:none; font-weight:600; cursor:pointer}
+    .sign-link a:hover{text-decoration:underline}
+
+    /*  ajuste responsivo */
+    @media (max-width:440px){
+      .wrapper{ width:100%; max-width:360px }
+      .input-group, .btn{ width:100%; max-width:320px }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <!-- LOGIN -->
+    <div class="form-wrapper sign-in active">
+      <h2>Login</h2>
+
+      <div class="input-group">
+        <input type="text" id="login-user" placeholder=" " required />
+        <label for="login-user">Usuario</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="login-pass" placeholder=" " required />
+        <label for="login-pass">Contraseña</label>
+      </div>
+
+      <div class="forgot-pass">
+        <a href="#" class="forgot-link">Forgot Password?</a>
+      </div>
+
+      <button class="btn" type="button">Login</button>
+
+      <div class="input">
+        <button id="google-login-btn" class="google-button">
+            <i class="fab fa-google"></i>GOOGLE
+
+        </button>
+      </div>
+
+      <div class="sign-link">
+        ¿No tienes cuenta? <a href="#" class="signUp-link">Sign Up</a>
+      </div>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="form-wrapper sign-up">
+      <h2>Sign Up</h2>
+
+      <div class="input-group">
+        <input type="text" id="su-user" placeholder=" " required />
+        <label for="su-user">Usuario</label>
+      </div>
+
+      <div class="input-group">
+        <input type="email" id="su-email" placeholder=" " required />
+        <label for="su-email">Email</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="su-pass" placeholder=" " required />
+        <label for="su-pass">Contraseña</label>
+      </div>
+
+      <button class="btn" type="button">Crear cuenta</button>
+
+      <div class="sign-link">
+        ¿Ya tienes cuenta? <a href="#" class="signIn-link">Sign In</a>
+      </div>
+    </div>
+
+    <!-- RECUPERAR CUENTA -->
+    <div class="form-wrapper recover">
+      <h2>Recuperar Cuenta</h2>
+
+      <div class="input-group">
+        <input type="email" id="rec-email" placeholder=" " required />
+        <label for="rec-email">Email</label>
+      </div>
+
+      <button class="btn changePass-link" type="button">Cambiar Contraseña</button>
+
+      <div class="sign-link">
+        <a href="#" class="backLogin-link">Volver al Login</a>
+      </div>
+    </div>
+
+    <!-- CAMBIAR CONTRASEÑA -->
+    <div class="form-wrapper change-pass">
+      <h2>Cambiar Contraseña</h2>
+
+      <div class="input-group">
+        <input type="password" id="new-pass" placeholder=" " required />
+        <label for="new-pass">Nueva Contraseña</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="confirm-pass" placeholder=" " required />
+        <label for="confirm-pass">Confirmar Contraseña</label>
+      </div>
+
+      <button class="btn" type="button">Guardar</button>
+
+      <div class="sign-link">
+        <a href="#" class="backLogin-link">Volver al Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+   
+    (function () {
+      const forms = document.querySelectorAll('.form-wrapper');
+      const signUpLink = document.querySelector('.signUp-link');
+      const signInLink = document.querySelector('.signIn-link');
+      const forgotLink = document.querySelector('.forgot-link');
+      const changePassBtn = document.querySelector('.changePass-link');
+      const backLoginLinks = document.querySelectorAll('.backLogin-link');
+
+      function showFormByClass(cls) {
+        forms.forEach(f => {
+          if (f.classList.contains(cls)) {
+            f.classList.add('active');
+          } else {
+            f.classList.remove('active');
+          }
+        });
+        // foco opcional en el primer input visible
+        const active = document.querySelector('.form-wrapper.active input');
+        if (active) active.focus();
+      }
+
+      // Conexiones seguras (verifica existencia antes)
+      if (signUpLink) signUpLink.addEventListener('click', e => { e.preventDefault(); showFormByClass('sign-up'); });
+      if (signInLink) signInLink.addEventListener('click', e => { e.preventDefault(); showFormByClass('sign-in'); });
+      if (forgotLink) forgotLink.addEventListener('click', e => { e.preventDefault(); showFormByClass('recover'); });
+      if (changePassBtn) changePassBtn.addEventListener('click', e => { e.preventDefault(); showFormByClass('change-pass'); });
+      backLoginLinks.forEach(l => l.addEventListener('click', e => { e.preventDefault(); showFormByClass('sign-in'); }));
+
+      // Evitar que formularios recarguen la página en la demo
+      document.querySelectorAll('form').forEach(f => {
+        f && f.addEventListener('submit', (ev) => { ev.preventDefault(); });
+      });
+    })();
+  </script>
+</body>
+</html>
